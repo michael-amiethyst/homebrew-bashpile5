@@ -36,8 +36,6 @@ class LinuxProcess(val command: String) {
         }
     }
 
-    private val executors = Executors.newFixedThreadPool(8)
-
     /**
      * Returns stdout/stderr and the exit code.
      *
@@ -51,7 +49,7 @@ class LinuxProcess(val command: String) {
     ): Pair<String, Int> {
         val tempFilePath =
             Files.createTempFile("", "").writeString(command).makeExecutable().absolutePathString()
-        var proc: Process? = null
+        var shellExitValue: Int = -1
         try {
             val argumentsString = arguments.joinToString(" ")
             val process = ProcessBuilder(
@@ -60,36 +58,32 @@ class LinuxProcess(val command: String) {
                 .redirectOutput(ProcessBuilder.Redirect.PIPE)
                 .redirectErrorStream(true)
                 .start()
-            proc = process
 
-            // Drain the merged stdout/stderr pipe to avoid a full buffer, leading to a timeout
-            val output = executors.submit<String> {
-                process.inputStream.bufferedReader().use { it.readText() }
+            Executors.newVirtualThreadPerTaskExecutor().use {
+                // Drain the merged stdout/stderr pipe to avoid a full buffer timeout
+                val output = it.submit<String> { process.inputStream.bufferedReader().use { br -> br.readText() } }
+
+                // Write stdin concurrently with draining output, to avoid deadlock.
+                val input = it.submit { process.outputStream.bufferedWriter().use { br -> br.write(stdin) } }
+
+                if (!process.waitFor(10, TimeUnit.SECONDS)) {
+                    process.destroyForcibly()
+                    process.waitFor()
+                }
+                shellExitValue = process.exitValue()
+
+                input.get(10, TimeUnit.SECONDS)
+
+                // strip out blank lines and lines from sdkman, add newline back
+                val text = output.get(10, TimeUnit.SECONDS).trim()
+                val lines = text.split("\n")
+                val filteredText = lines
+                    .filter { line -> !line.contains("Using java version") }
+                    .joinToString("\n") + "\n"
+                return Pair(filteredText, process.exitValue())
             }
-
-            // Write stdin concurrently with draining output. A process such as `cat` may block writing
-            // stdout before it has consumed all stdin, so handling either stream synchronously can deadlock.
-            val input = executors.submit {
-                process.outputStream.bufferedWriter().use { it.write(stdin) }
-            }
-
-            if (!process.waitFor(10, TimeUnit.SECONDS)) {
-                process.destroyForcibly()
-                process.waitFor()
-            }
-
-            input.get(10, TimeUnit.SECONDS)
-
-            // strip out blank lines and lines from sdkman, add newline back
-            val text = output.get(10, TimeUnit.SECONDS).trim()
-            val lines = text.split("\n")
-            val filteredText = lines
-                .filter { !it.contains("Using java version") }
-                .joinToString("\n") + "\n"
-            return Pair(filteredText, process.exitValue())
-
         } catch(e: IOException) {
-            return Pair(e.stackTraceToString(), proc?.exitValue() ?: -1)
+            return Pair(e.stackTraceToString(), shellExitValue)
         }
     }
 }
