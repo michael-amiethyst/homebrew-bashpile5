@@ -24,3 +24,4 @@
 * 0.20.0 - BashpileDoc, Block Comments and Line Comments now render
 * 0.21.0 - Switch statements; generated Bash is canonically formatted with shfmt
 * 0.22.0 - Rework of shell strings
+* 0.23.0 - Subshell support

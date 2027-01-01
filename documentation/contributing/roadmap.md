@@ -23,6 +23,8 @@ switch/case statement extglob support
 Take 2nd file argument, it would be the compiled file (with shebang and chmod +x)
 Reverse compile (Bash -> Bashpile) for easy diffs
 - And/Or add Bashpile as comment above the Bash
+Difftool that converts Bash to Bashpile automatically, review Bash via Bashpile
+Implement a Codex skill to use Bashpile instead of Bash for scripting
 
 # Bashpile STDLIB Plans
 

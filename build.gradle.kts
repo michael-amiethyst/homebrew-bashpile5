@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 // Main Config
 //////////////
 
+val javaJdkVersion = 25 // see .sdkmanrc for matching Java SDK config
 val antlrVersion = properties["version.antlr"] as String
 val cliktVersion = properties["version.clikt"] as String
 val junitVersion = properties["version.junit"] as String
@@ -41,15 +42,15 @@ dependencies {
     implementation("com.yuvalshavit:antlr-denter:1.1")
 
     // logging
-    implementation("org.apache.logging.log4j:log4j-api:2.17.1")
+    implementation("org.apache.logging.log4j:log4j-api:2.25.6")
     implementation("org.apache.logging.log4j:log4j-to-slf4j:2.24.3")
-    implementation("ch.qos.logback:logback-classic:1.5.19")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
     runtimeOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.0")
 
     // other dependencies
-    implementation("org.apache.commons:commons-lang3:3.18.0")
+    implementation("org.apache.commons:commons-lang3:3.22.0")
     implementation("commons-io:commons-io:2.14.0")
-    implementation("com.google.guava:guava:32.0.1-jre")
+    implementation("com.google.guava:guava:32.1.3-jre")
 
     // tests
     testImplementation(kotlin("test"))
@@ -61,13 +62,13 @@ tasks.test {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(javaJdkVersion))
         vendor.set(JvmVendorSpec.matching("GraalVM"))
     }
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(javaJdkVersion)
 }
 
 tasks.shadowJar {
