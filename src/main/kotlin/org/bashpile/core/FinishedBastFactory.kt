@@ -20,14 +20,14 @@ import org.bashpile.core.engine.TypeEnum.UNKNOWN
  */
 class FinishedBastFactory {
 
-    private val logger = LogManager.getLogger(Main::javaClass)
+    private val logger = LogManager.getLogger(Main::class.java)
 
     fun transform(root: BastNode): BastNode {
         logger.info("Mermaid graph ---------------- initial: {}", root.mermaidGraph())
 
         // unnest
         val unnestedBast = root.unnestSubshells()
-        logger.info("Mermaid graph ----- subshells unnested: {}", unnestedBast.mermaidGraph())
+        logger.info("Mermaid graph ----- command substitutions unnested: {}", unnestedBast.mermaidGraph())
         return unnestedBast
     }
 
@@ -73,7 +73,7 @@ class FinishedBastFactory {
         return this
     }
 
-    /** Gets all descendants that are subshells in subshells */
+    /** Gets marked non-arithmetic descendants nested within another marked node for unnesting. */
     private fun BastNode.nestedSubshells(): List<BastNode> {
         return this.allDescendants().filter {
             it is Subshell && it !is ArithmeticBastNode // Arithmetic nodes render correctly if nested

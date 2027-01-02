@@ -4,8 +4,9 @@ import org.bashpile.core.bast.BastNode
 import org.bashpile.core.engine.RenderOptions
 
 /**
- * This is for literal Bash -- not necessarily a Subshell or using Command Substitution.
- * The literal Bash MAY contain a Subshell or Command Substitution though.
+ * This syntax draps into literal Bash.
+ *
+ * Inspired by C's ability to drop into assembly.
  *
  * `b(cd)` becomes `cd`
  */

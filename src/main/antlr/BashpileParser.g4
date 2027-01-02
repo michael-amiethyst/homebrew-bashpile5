@@ -101,7 +101,7 @@ expression
 literal : StringValues | NumberValues | BoolValues;
 types   : Boolean | Integer | Float | String | List | Map | Reference;
 
-// shellString, Bashpile's version of a subshell
+// shellString, Bashpile's Command Substitutions
 shellString      : DollarOParen shellStringContents* CParen;
 looseShellString : LDollarOParen shellStringContents* CParen;
 rawBash          : BOParen shellStringContents* CParen;

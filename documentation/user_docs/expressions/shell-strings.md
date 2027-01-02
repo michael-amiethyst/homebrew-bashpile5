@@ -2,4 +2,4 @@
 
 Like Bash's `$()` (or backticks).
 
-Use `#()`, or to disable Strict Mode for the call use `##()`.
+Use `$()`, or to disable Strict Mode for the call use `l$()`.

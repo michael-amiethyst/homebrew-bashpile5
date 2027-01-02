@@ -9,7 +9,7 @@ Here's some things from the "Bash Iceberg" that Bashpile will handle for you:
 * shellcheck compatible
 * Portability (e.g. POSIX)
 * Generated Bash formatting (`shfmt` canonicalizes indentation and presentation whitespace)
-* Various Bash bugs (e.g. a nested subshell will have a bad exit code ignored)
+* Various Bash behaviors (e.g. an outer command can mask the exit status of a nested command substitution)
 
 As a bonus example if in that arithmetic you want to use `<=`,
 it isn't supported so you have to use not `>`.  However, that's interpreted as a redirect so you have to escape it as `\>`.
@@ -68,11 +68,12 @@ Prerequisite: don't have the Homebrew version installed.  Run `brew uninstall ba
   * `one: string = "1"`
   * `(one as integer) + 1`
 * `varName = "reassign"` [reassignment statements](statements/reassignment-statements.md)
-* Subshells (`$()` syntax) are called [shell strings](expressions/shell-strings.md) and use a `#()` syntax
-  * To just pass inline Bash (similar to inline assembly in C/C++) use a verbatim shell string with `v#()` syntax
+* `var = $(command)` Command Substution syntax is called [shell strings](expressions/shell-strings.md).
+* To just pass inline Bash (similar to inline assembly in C/C++) use a verbatim shell string with `v#()` syntax
+TODO, replace the #v on line above
 * Automatic [strict mode](features/strict-mode.md) handling
   * This adds `set -euo pipefail` at the top of the file -- this makes the script fail fast in many ways
-  * Opt out (e.g. for a 3rd party script) with `l#(command line)` syntax (the l stands for loose)
+  * Opt out (e.g. for a 3rd party script) with `l$(command)` syntax (the l stands for loose)
 * [If-else if-else statements](statements/if-statements.md)
 * Argument handling
   * `arguments[1]` -> `$1`
@@ -80,7 +81,7 @@ Prerequisite: don't have the Homebrew version installed.  Run `brew uninstall ba
     * Note that Bash treats $@ as a list, so print(arguments[all]) only prints the first argument
   * `arguments[splat]` -> `$*`
     * `print(arguments[splat])` prints all arguments as one would expect
-    * By default it will separate with a space, to change set IFS (e.g. set to a linebreak with `l#(IFS="\n")`)
+    * By default it will separate with a space, to change set IFS (e.g. set to a linebreak with `b(IFS=$"\n")`)
 * [Switch/Case statements](statements/switch-statements.md)
 * [Foreach-File-Line Loops](statements/foreach-file-line.md)
 * [Comments and BashpileDoc](features/comments.md)

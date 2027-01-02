@@ -6,7 +6,7 @@
 * 0.6.0  - Graal compatible logging, `-vv` logging option, parenthesis handling
 * 0.7.0  - Shell Strings, Shell Lines and Brew Cask deployment
 * 0.8.0  - Variable Declarations, reassignments and strong typing.  Readonly variables
-* 0.9.0  - Unnesting subshells, makefile integration and Brew Formula integration
+* 0.9.0  - Unnesting command substitutions, makefile integration and Brew Formula integration
 * 0.10.0 - Automatic strict mode
 * 0.11.0 - Integer arithmetic, `--version` option
 * 0.12.0 - Floating point arithmetic

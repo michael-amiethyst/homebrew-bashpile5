@@ -1,22 +1,30 @@
-# The unnesting subshells workaround
+# The unnesting command substitutions workaround
 
-Bash loses the error code of a subshell (e.g. `exit 1` is ignored).  The workaround is to move the subshell out
+Bash loses the error code of a nested command substitution (e.g. `exit 1` is ignored).  The workaround is to move the subshell out
 and save the result in a variable.
 
-The end result will be something like:
+See this example of a nested command substitution:
+
 ```bash
-declare __bp_var1
-__bp_var1=$(unnestedSubShellCommand)
-$(outerSubshellUses $___bp_var1)
+result=$(outer_command "$(inner_command)")
 ```
 
-We do this by transforming the BAST tree before we `render`
+We can unnest it like so, and thus not lose exit codes:
+
+```bash
+__bp_var1=$(inner_command)
+result=$(outer_command "$__bp_var1")
+```
+
+The engine does this by transforming the BAST tree before rendering.
 
 ```mermaid
 graph TD;
     shellString0 --> shellString1
 ```
+
 maps to
+
 ```mermaid
 graph TD;
     internalNode --> variableDeclaration

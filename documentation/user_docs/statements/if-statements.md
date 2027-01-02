@@ -18,7 +18,7 @@ Note: These are the same operators for arithmetic and String comparisons too.
 
 If using a ShellString you'll need to typecast it from String to integer or float first.  As in:
 ```
-if (#(expr 5 + 6): integer - 1 == 10):
+if ($(expr 5 + 6) as integer - 1 == 10):
     ...
 ```
 
@@ -36,7 +36,7 @@ else:
 ## Shell String Operators
 
 ```
-if ( #( someShellCommand ) ):
+if ($(someShellCommand)):
     print("Command succeeded by returning 0, all STDOUT and STDERR output ignored")
 ```
 
